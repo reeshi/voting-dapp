@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+enum ElectionStatus {
+  DRAFT
+  PUBLISHED
+  ACTIVE
+  ENDED
+}
+
+model Election {
+  id              String         @id @default(uuid())
+  chainElectionId BigInt?        @unique
+  title           String
+  description     String         @default("")
+  startTime       DateTime
+  endTime         DateTime
+  status          ElectionStatus @default(DRAFT)
+  createdAt       DateTime       @default(now())
+  candidates      Candidate[]
+  eligibleVoters  EligibleVoter[]
+}
+
+model Candidate {
+  id             String   @id @default(uuid())
+  electionId     String
+  candidateIndex Int      // 0-based index matching on-chain
+  name           String
+  imageUrl       String?
+  election       Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, candidateIndex])
+}
+
+model EligibleVoter {
+  id         String   @id @default(uuid())
+  electionId String
+  address    String   // stored lowercase
+  isEligible Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, address])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorEmail String
+  action     String
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now())
+}

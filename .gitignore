@@ -1,0 +1,42 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/.next/
+**/dist/
+**/build/
+**/coverage/
+**/.turbo/
+
+# TypeScript/cache
+**/*.tsbuildinfo
+**/.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Hardhat/contract generated artifacts
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+
+# Prisma local artifacts
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
